@@ -1,0 +1,146 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\emergencystretch=2em
+
+\title[Integer sequences with a bounded difference table]{Integer sequences with a bounded difference table}
+\author{Eric Andrei Pupaza Mateica}
+\address{Escuela de Ingenier\'ia y Arquitectura (EINA), Universidad de Zaragoza, Spain}
+\thanks{ORCID: 0009-0002-7693-8196}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+We determine all integer sequences $(u_n)_{n\ge0}$ whose table of finite differences is bounded. They are exactly the sequences $u_n=\lambda[n=0]+c+e_n$, where $\lambda,c\in\Z$ and $e$ satisfies $e_{n+2}=e_{n+1}-e_n$, so that $e$ has period $6$ and is of the form $a,b,b-a,-a,-b,a-b,\dots$ In fact it suffices that $u$ and its leading diagonal $(\Delta^ku_0)_{k\ge0}$, which is, up to the sign $(-1)^k$, the binomial transform $\sum_j(-1)^j\binom kju_j$ of $u$, are bounded. This removes the Dold hypothesis from a theorem of W\'ojcik, who proved that a bounded Dold sequence with a bounded binomial transform is $6$-periodic from $n=1$ on. The proof combines the Euler transform, which continues the generating function of the diagonal beyond its circle of convergence, with the P\'olya--Carlson theorem and Kronecker's theorem. As a consequence, the integer sequences all of whose differences of positive order are bounded are $x_n=A+Bn+\lambda[n\ge1]+E_n$ with $E$ an Eisenstein sequence.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For a sequence $u=(u_n)_{n\ge0}$ let $\Delta^k_iu=\sum_{j=0}^k(-1)^{k-j}\binom kju_{i+j}$. The \emph{difference table} of $u$ is the array $(\Delta^k_iu)_{k,i\ge0}$, whose row $0$ is $u$ itself, and its \emph{leading diagonal} is $d_k=\Delta^k_0u$. Up to the sign $(-1)^k$, $d$ is the binomial transform $T(u)_k=\sum_j(-1)^j\binom kju_j$ of $u$ (the involutive convention; with the convention $\sum_j\binom kju_j$ used in the OEIS, $d$ is the inverse binomial transform of $u$); the two sequences determine each other through
+\[
+d_k=\sum_{j=0}^k(-1)^{k-j}\binom kju_j,\qquad u_n=\sum_{k=0}^n\binom nkd_k .
+\]
+For real sequences a bounded difference table is a weak condition; for instance $u_n=2^{-n}$ has $\Delta^k_iu=(-1/2)^k2^{-i}$. For integer sequences it is very restrictive. Three examples have bounded tables: the constants; the sequence $\delta=(1,0,0,\dots)$, for which $\Delta^k_i\delta=(-1)^k[i=0]$; and the solutions of
+\begin{equation}\label{eq:eis}
+e_{n+2}=e_{n+1}-e_n ,
+\end{equation}
+namely $a,b,b-a,-a,-b,a-b$ repeated with period $6$. For these $\Delta e=S^2e$, where $S$ is the shift, so $\Delta^k_ie=e_{i+2k}$: every row of the table is a shifted copy of the first one. We call them \emph{Eisenstein sequences}, since the roots of $t^2-t+1$ are the primitive sixth roots of unity. Our main result is that there are no other examples, up to sums.
+
+\begin{theorem}\label{thm:main}
+For a sequence $u$ of integers the following are equivalent.
+\begin{enumerate}
+\item $u$ and its leading diagonal $(\Delta^k_0u)_{k\ge0}$ are bounded.
+\item The whole difference table of $u$ is bounded.
+\item $u_n=\lambda[n=0]+c+e_n$ for some $\lambda,c\in\Z$ and some integer solution $e$ of \eqref{eq:eis}.
+\end{enumerate}
+\end{theorem}
+
+Equivalently, an integer sequence $a$ and its binomial transform $T(a)_n=\sum_k(-1)^k\binom nka_k$ are both bounded if and only if $a$ is of the form in (3); in particular $a$ is then $6$-periodic from $n=1$ on. For the transform $\sum_k\binom nka_k$ the same statement holds for $((-1)^na_n)_n$. W\'ojcik \cite{W} proved that if $a$ is a \emph{Dold sequence} (a sequence satisfying the congruences of Lefschetz numbers of iterates) and $a$ and its binomial transform are bounded, then both are $6$-periodic from $n=1$ on. His proof uses the fact, going back to Babenko and Bogaty\u{\i}, that a bounded Dold sequence is a periodic Lefschetz sequence. Theorem~\ref{thm:main} shows that no arithmetic hypothesis beyond integrality is needed, and it describes the sequences explicitly. It also extends W\'ojcik's Corollary~10: a nonconstant periodic integer sequence with a bounded binomial transform has minimal period $6$, since it equals $c+e$ with $e\ne0$ an Eisenstein sequence. Finally, Theorem~\ref{thm:main} answers the question, raised in \cite{R}, of describing all integer sequences with a bounded difference table. Integrality cannot be dropped, as the example $2^{-n}$ shows. Neither boundedness condition in (1) can be dropped: $u_n=(-1)^n$ is bounded but $d_k=(-2)^k$, while $u_n=n$ has $d=(0,1,0,0,\dots)$ but is unbounded.
+
+Since $\Delta^k_ix=\Delta^{k-1}_i(\Delta x)$, applying Theorem~\ref{thm:main} to $u=\Delta x$ gives the following.
+
+\begin{corollary}\label{cor:x}
+An integer sequence $x$ has all differences of positive order bounded (that is, $|\Delta^k_ix|\le C$ for some $C$ and all $k\ge1$, $i\ge0$) if and only if
+\[
+x_n=A+Bn+\lambda[n\ge1]+E_n,\qquad A,B,\lambda\in\Z,
+\]
+where $E$ is an integer solution of \eqref{eq:eis}. If in addition $x$ is bounded, then $B=0$.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:main}, $\Delta x=\lambda\delta+B+e$ with $e$ an Eisenstein sequence. Since $e_i=e_{i+1}-e_{i+2}$, we have $\sum_{i<n}e_i=e_1-e_{n+1}$, so $x_n=x_0+\sum_{i<n}(\Delta x)_i=(x_0+e_1)+Bn+\lambda[n\ge1]-e_{n+1}$, and $E=-Se$ is again an Eisenstein sequence. Conversely $\Delta(A+Bn+\lambda[n\ge1]+E)=B+\lambda\delta+S^2E$, which satisfies Theorem~\ref{thm:main}(3).
+\end{proof}
+
+For example $x=0,1,3,4,3,1,\allowbreak 0,1,3,\dots$, which is $2+E$ with $E=-2,-1,1,\allowbreak 2,1,-1,\dots$, has all its differences of positive order in $\{\pm1,\pm2\}$.
+
+\begin{corollary}\label{cor:wojcik}
+Let $a$ be an integer sequence and let $b$ be its binomial transform, either $b_n=\sum_k\binom nka_k$ or $b_n=\sum_k(-1)^k\binom nka_k$. If $a$ and $b$ are bounded, then $(a_n)_{n\ge1}$ and $(b_n)_{n\ge1}$ are periodic with period dividing $6$.
+\end{corollary}
+
+\begin{proof}
+For the signed transform put $u=a$, and for the unsigned one put $u_n=(-1)^na_n$. In both cases $\Delta^k_0u=(-1)^kb_k$, so $u$ satisfies Theorem~\ref{thm:main}(1). By (3), $(u_n)_{n\ge1}$ has period dividing $6$, and since $6$ is even so does $(a_n)_{n\ge1}$. By the computation in Section~\ref{sec:proof}, $d_k=\lambda(-1)^k+c[k=0]+e_{2k}$. For $k\ge1$, $b_k=(-1)^kd_k=\lambda+(-1)^ke_{2k}$, and $e_{2k}$ has period $3$ in $k$, so $(b_k)_{k\ge1}$ has period dividing $6$.
+\end{proof}
+
+\section{Tools}
+
+\begin{lemma}[Euler transform]\label{lem:euler}
+Let $U(z)=\sum_nu_nz^n$ and $D(w)=\sum_kd_kw^k$ with $d_k=\Delta^k_0u$. Then, as formal power series,
+\[
+D(w)=\frac1{1+w}\,U\Bigl(\frac w{1+w}\Bigr),\qquad U(z)=\frac1{1-z}\,D\Bigl(\frac z{1-z}\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+$\sum_kw^k\sum_j(-1)^{k-j}\binom kju_j=\sum_ju_jw^j\sum_{m\ge0}\binom{j+m}j(-w)^m=\sum_ju_jw^j(1+w)^{-j-1}$. The second identity is the inverse substitution $w=z/(1-z)$.
+\end{proof}
+
+\begin{lemma}[P\'olya--Carlson \cite{Ca,Po}]\label{lem:pc}
+A power series with integer coefficients and radius of convergence $1$ is either a rational function or has the unit circle as its natural boundary.
+\end{lemma}
+
+\begin{lemma}\label{lem:rat}
+Let $F(z)=\sum_nf_nz^n$ be a rational function with integer coefficients $f_n$ that are bounded. Then there are a polynomial $R\in\Z[z]$ and a $\Q$-valued periodic sequence $p$ such that $f_n=r_n+p_n$, where $r_n$ are the coefficients of $R$. Moreover $p_n=\sum_\zeta c_\zeta\zeta^n$, where $\zeta$ runs over a set of roots of unity closed under the action of $\mathrm{Gal}(\overline\Q/\Q)$.
+\end{lemma}
+
+\begin{proof}
+By Fatou's lemma \cite{F} $F=P/Q$ with $P,Q\in\Z[z]$ coprime and $Q(0)=1$. Write $Q(z)=\prod_i(1-\alpha_iz)$. Since the coefficients are bounded, $F$ is analytic in the unit disc, so $|\alpha_i|\le1$. The $\alpha_i$ are algebraic integers, being roots of the monic integer polynomial $z^{\deg Q}Q(1/z)$, and the set of $\alpha_i$ is closed under conjugation. By Kronecker's theorem each $\alpha_i$ is a root of unity. If some pole had order $M\ge2$, the coefficients would contain a term $n^{M-1}q_n$ with $q$ periodic and not identically zero, and they would be unbounded; so all poles are simple. Partial fractions give $f_n=r_n+\sum_\zeta c_\zeta\zeta^n$, where $\zeta$ runs over the distinct $\alpha_i$. Hence $p_n=f_n-r_n$ is periodic, with period $L=\operatorname{lcm}\operatorname{ord}\zeta$. Since $f_n=p_n$ for $n>\deg R$, $p$ is integer-valued, and hence so is $r$. Then $c_\zeta=\frac1L\sum_{n<L}p_n\zeta^{-n}$, and for $\sigma\in\mathrm{Gal}(\overline\Q/\Q)$ we get $\sigma(c_\zeta)=c_{\sigma(\zeta)}$. So the support $\{\zeta:c_\zeta\ne0\}$ is Galois-stable.
+\end{proof}
+
+\begin{lemma}\label{lem:arc}
+Let $m\ge1$. All primitive $m$-th roots of unity $\zeta$ satisfy $|\arg\zeta|\le\pi/3$ if and only if $m\in\{1,6\}$.
+\end{lemma}
+
+\begin{proof}
+For $m=1$ and $m=6$ this is clear, and for $m=2$, $\zeta=-1$. If $m\ge3$ is odd, $j=(m-1)/2$ is coprime to $m$ and $2\pi j/m=\pi(1-1/m)>\pi/3$. If $m=2r$ with $r\ge2$ even, $j=r-1$ is odd, hence coprime to $m$, and $2\pi j/m=\pi(1-1/r)>\pi/3$. If $m=2r$ with $r\ge5$ odd, $j=r-2$ is odd and $\gcd(r-2,r)=\gcd(2,r)=1$, so $j$ is coprime to $m$ and $\pi(1-2/r)>\pi/3$. This leaves $r=3$, that is $m=6$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+\emph{(3)$\Rightarrow$(2).} The table is linear in $u$. For the constant $c$, all rows $k\ge1$ vanish. For $\delta$, $\Delta^k_i\delta=(-1)^k[i=0]$. For a solution $e$ of \eqref{eq:eis}, $\Delta e=S^2e$, hence $\Delta^k_ie=e_{i+2k}$. All entries are therefore bounded by $|\lambda|+|c|+\max|e|$. In particular $d_k=\lambda(-1)^k+c[k=0]+e_{2k}$.
+
+\emph{(2)$\Rightarrow$(1)} is trivial.
+
+\emph{(1)$\Rightarrow$(3).} Since $u$ and $d$ are bounded integer sequences, $U$ and $D$ converge in the unit disc. If the radius of convergence of $D$ were larger than $1$, then $d_k\to0$, so $d$ would be finitely supported and $D$ a polynomial, in particular rational. Otherwise the radius is $1$. The map $w\mapsto w/(1+w)$ sends the half-plane $\{\operatorname{Re}w>-1/2\}$ into the unit disc, because $|w|<|1+w|$ there. By Lemma~\ref{lem:euler}, the function $w\mapsto(1+w)^{-1}U(w/(1+w))$ is analytic on this half-plane and coincides with $D$ near $0$. Hence $D$ continues analytically to the connected open set $\{|w|<1\}\cup\{\operatorname{Re}w>-1/2\}$, which contains the arc $\{|w|=1,\ \operatorname{Re}w>-1/2\}$. So the unit circle is not a natural boundary of $D$, and by Lemma~\ref{lem:pc} $D$ is rational. By Lemma~\ref{lem:euler}, $U$ is rational too.
+
+By Lemma~\ref{lem:rat}, $u_n=r_n+p_n$ with $r$ finitely supported and $p_n=\sum_\zeta c_\zeta\zeta^n$ periodic. The poles of $U$ are the points $\bar\zeta$ with $c_\zeta\ne0$. Symmetrically, $z\mapsto z/(1-z)$ sends $\{\operatorname{Re}z<1/2\}$ into the unit disc, where $D$ is analytic, so $(1-z)^{-1}D(z/(1-z))$ is analytic on this half-plane. It agrees with the rational function $U$ near $0$, hence on the half-plane minus the poles of $U$, which is connected; so $U$ stays bounded near each point of the half-plane and has no pole there. Hence every $\zeta$ in the support satisfies $\operatorname{Re}\zeta\ge1/2$, that is $|\arg\zeta|\le\pi/3$. The support is Galois-stable, so it is a union of full sets of primitive $m$-th roots of unity, and Lemma~\ref{lem:arc} gives $m\in\{1,6\}$. Thus $p=c+e$ with $c$ constant and $e$ a combination of $e^{\pm i\pi n/3}$, which is exactly a real solution of \eqref{eq:eis}. Since $u_n=p_n$ for large $n$ and $p$ is periodic, $p$ is integer-valued. From \eqref{eq:eis}, $c=p_{n+2}-p_{n+1}+p_n$ is an integer, and then so is $e=p-c$.
+
+It remains to show that $r=\lambda\delta$. By the first part, the diagonals of $c$ and $e$ are bounded, so the diagonal of $r$ is bounded. By Lemma~\ref{lem:euler} its generating function is
+\[
+\frac1{1+w}R\Bigl(\frac w{1+w}\Bigr)=\frac{\sum_{j=0}^Jr_jw^j(1+w)^{J-j}}{(1+w)^{J+1}},\qquad J=\deg R\quad(R\ne0).
+\]
+At $w=-1$ the numerator equals $(-1)^Jr_J\ne0$, so this rational function has a pole of order $J+1$ at $w=-1$ and no other pole. Its coefficients are $(-1)^k$ times a polynomial in $k$ of degree $J$. They are bounded only if $J=0$, so $r=\lambda\delta$. \qed
+
+\section{Remarks}
+
+\begin{remark}
+The Eisenstein sequences also appear in the study of difference tables modulo a prime \cite{R}. Reducing modulo $p\ge5$ the sequences $a,b,b-a,\dots$ with $a,b,b-a\not\equiv0\pmod p$ gives $(p-1)(p-2)$ distinct sequences, all of minimal period $6$, whose difference table has no entry divisible by $p$ (for $p=5$ there are $32$ periodic sequences with this property in total \cite{R}).
+\end{remark}
+
+\begin{remark}
+We checked Theorem~\ref{thm:main} numerically. For $B\le3$ we enumerated by depth-first search all integer words of length $60$ whose whole difference table lies in $[-B,B]$: there are $21$, $209$ and $1033$ of them. In every case the prefix of length $59$ has the form $\lambda[n=0]+c+e_n$. There are $13$, $81$ and $291$ infinite sequences with all table entries in $[-B,B]$, and the prefix of length $59$ of every word of length $60$ extends to one of them; the remaining variation comes from the last letter. The numbers of such words of length $n$ become periodic in $n$, with period dividing $6$, from $n=5$, $10$ and $14$ on, respectively.
+\end{remark}
+
+\begin{thebibliography}{9}
+\bibitem{Ca} F.~Carlson, \"Uber ganzwertige Funktionen, \emph{Math. Z.} \textbf{11} (1921), 1--23.
+\bibitem{F} P.~Fatou, S\'eries trigonom\'etriques et s\'eries de Taylor, \emph{Acta Math.} \textbf{30} (1906), 335--400.
+\bibitem{Po} G.~P\'olya, \"Uber gewisse notwendige Determinantenkriterien f\"ur die Fortsetzbarkeit einer Potenzreihe, \emph{Math. Ann.} \textbf{99} (1928), 687--706.
+\bibitem{R} E.~A.~Pupaza Mateica, Difference tables that never vanish modulo a prime, preprint, 2026.
+\bibitem{W} K.~W\'ojcik, Binomial transform and Dold sequences, \emph{J. Integer Seq.} \textbf{18} (2015), Article 15.1.1.
+\end{thebibliography}
+
+\end{document}
